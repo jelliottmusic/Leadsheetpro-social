@@ -21,168 +21,196 @@ h2 { font-size:17px; margin:2px 0 10px; }
 .btn.primary { background:var(--teal); color:var(--navy); }
 .cap { color:var(--muted); font-size:13px; margin:0 0 8px; overflow-wrap:anywhere; }
 .copy.done { background:var(--teal); color:var(--navy); }
+.tick { display:flex; align-items:center; gap:10px; width:100%; margin:0 0 10px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:transparent; color:var(--text); font:600 15px/1.2 inherit; cursor:pointer; text-align:left; }
+.tick .box { width:24px; height:24px; border:2px solid var(--teal); border-radius:6px; flex:none; display:grid; place-items:center; }
+.tick[aria-pressed="true"] { background:rgba(98,191,190,.15); border-color:var(--teal); }
+.tick[aria-pressed="true"] .box { background:var(--teal); }
+.tick[aria-pressed="true"] .box::after { content:""; width:6px; height:12px; border:solid var(--navy); border-width:0 3px 3px 0; transform:rotate(45deg) translate(-1px,-1px); }
+.card.posted { opacity:.55; }
+.card.posted .thumb { filter:grayscale(.6); }
+.progress { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:0 0 16px; font-weight:600; }
+.progress .bar { height:8px; background:#0b1226; border-radius:99px; margin-top:8px; overflow:hidden; }
+.progress .fill { height:100%; background:var(--teal); width:0; transition:width .3s; }
+.card.next { border-color:var(--teal); box-shadow:0 0 0 2px rgba(98,191,190,.35); }
 </style>
 </head>
 <body>
 <h1>Lead Sheet Pro: TikTok downloads</h1>
-<p class="intro">Tap a button to save the file to your phone. On iPhone, open saved files from the Downloads arrow in Safari, then Share and Save Video or Save Image. Dates are the Instagram dates.</p>
-<section class="card" id="d-2026-12-01">
+<div class="progress" id="progress"><span id="ptext">0 of 0 posted on TikTok</span><div class="bar"><div class="fill" id="pfill"></div></div></div>
+<p class="intro">Tap a button to save the file to your phone. On iPhone, open saved files from the Downloads arrow in Safari, then Share and Save Video or Save Image. Dates are the Instagram dates. Tick each post once it is on TikTok; ticks are saved in this browser on this phone. The next one to post has a teal outline.</p>
+<section class="card" id="d-2026-12-01" data-id="2026-12-01">
   <img class="thumb" src="2026-12-01-horn-harmony-cover.jpg" alt="" loading="lazy">
   <div class="body">
     <p class="date">Tue 1 Dec</p>
     <h2>Playing in a horn section?</h2>
     <div class="btns"><a class="btn primary" href="2026-12-01-horn-harmony.mp4" download>Download video</a><a class="btn" href="2026-12-01-horn-harmony-cover.jpg" download>Download cover</a></div>
     <p class="cap" id="c0">Pick your harmony note straight from the chord 🎷 #hornsection #saxophone #trumpet #bandtok #leadsheet</p>
+    <button class="tick" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Posted on TikTok</span></button>
     <button class="btn copy" data-t="c0">Copy TikTok caption</button>
   </div>
 </section>
-<section class="card" id="d-2026-12-03">
+<section class="card" id="d-2026-12-03" data-id="2026-12-03">
   <img class="thumb" src="2026-12-03-type-the-melody-cover.jpg" alt="" loading="lazy">
   <div class="body">
     <p class="date">Thu 3 Dec</p>
     <h2>No MIDI keyboard? Type the melody</h2>
     <div class="btns"><a class="btn primary" href="2026-12-03-type-the-melody.mp4" download>Download video</a><a class="btn" href="2026-12-03-type-the-melody-cover.jpg" download>Download cover</a></div>
     <p class="cap" id="c1">No MIDI keyboard? Type the melody ⌨️🎵 #musicnotation #songwriting #musicteacher #musictok</p>
+    <button class="tick" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Posted on TikTok</span></button>
     <button class="btn copy" data-t="c1">Copy TikTok caption</button>
   </div>
 </section>
-<section class="card" id="d-2026-12-05">
+<section class="card" id="d-2026-12-05" data-id="2026-12-05">
   <img class="thumb" src="2026-12-05-concert-bb-eb-cover.jpg" alt="" loading="lazy">
   <div class="body">
     <p class="date">Sat 5 Dec</p>
     <h2>Your trumpet player reads D</h2>
     <div class="btns"><a class="btn primary" href="2026-12-05-concert-bb-eb.mp4" download>Download video</a><a class="btn" href="2026-12-05-concert-bb-eb-cover.jpg" download>Download cover</a></div>
     <p class="cap" id="c2">Why your trumpet part says D when the piano says C 🎺 #musictheory #transposition #saxophone #trumpet #leadsheet</p>
+    <button class="tick" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Posted on TikTok</span></button>
     <button class="btn copy" data-t="c2">Copy TikTok caption</button>
   </div>
 </section>
-<section class="card" id="d-2026-12-06">
+<section class="card" id="d-2026-12-06" data-id="2026-12-06">
   <img class="thumb" src="2026-12-06-stop-typing-hyphens-cover.jpg" alt="" loading="lazy">
   <div class="body">
     <p class="date">Sun 6 Dec</p>
     <h2>Stop typing hyphens</h2>
     <div class="btns"><a class="btn primary" href="2026-12-06-stop-typing-hyphens.mp4" download>Download video</a><a class="btn" href="2026-12-06-stop-typing-hyphens-cover.jpg" download>Download cover</a></div>
     <p class="cap" id="c3">Stop typing hyphens in your lyrics ✋ Auto syllables does it for you ✍️ #songwriter #lyrics #musictok #leadsheet</p>
+    <button class="tick" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Posted on TikTok</span></button>
     <button class="btn copy" data-t="c3">Copy TikTok caption</button>
   </div>
 </section>
-<section class="card" id="d-2026-12-08">
+<section class="card" id="d-2026-12-08" data-id="2026-12-08">
   <img class="thumb" src="2026-12-08-carol-service-cover.jpg" alt="" loading="lazy">
   <div class="body">
     <p class="date">Tue 8 Dec</p>
     <h2>Carol service, sorted</h2>
     <div class="btns"><a class="btn primary" href="2026-12-08-carol-service.mp4" download>Download video</a><a class="btn" href="2026-12-08-carol-service-cover.jpg" download>Download cover</a></div>
     <p class="cap" id="c4">Silent Night, a tone lower, ready to print as a PDF #silentnight #choir #carolservice #churchmusic #leadsheet</p>
+    <button class="tick" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Posted on TikTok</span></button>
     <button class="btn copy" data-t="c4">Copy TikTok caption</button>
   </div>
 </section>
-<section class="card" id="d-2026-12-10">
+<section class="card" id="d-2026-12-10" data-id="2026-12-10">
   <img class="thumb" src="2026-12-10-perform-mode-cover.jpg" alt="" loading="lazy">
   <div class="body">
     <p class="date">Thu 10 Dec</p>
     <h2>Perform mode</h2>
     <div class="btns"><a class="btn primary" href="2026-12-10-perform-mode.mp4" download>Download video</a><a class="btn" href="2026-12-10-perform-mode-cover.jpg" download>Download cover</a></div>
     <p class="cap" id="c5">Gig mode: the whole chart on one screen 🎤 #gigging #musiciansoftiktok #livemusic #musictok #leadsheet</p>
+    <button class="tick" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Posted on TikTok</span></button>
     <button class="btn copy" data-t="c5">Copy TikTok caption</button>
   </div>
 </section>
-<section class="card" id="d-2026-12-12">
+<section class="card" id="d-2026-12-12" data-id="2026-12-12">
   <img class="thumb" src="2026-12-12-name-the-notes-cover.jpg" alt="" loading="lazy">
   <div class="body">
     <p class="date">Sat 12 Dec</p>
     <h2>Name the notes in F♯m7♭5</h2>
     <div class="btns"><a class="btn primary" href="2026-12-12-name-the-notes.mp4" download>Download video</a><a class="btn" href="2026-12-12-name-the-notes-cover.jpg" download>Download cover</a></div>
     <p class="cap" id="c6">Name the notes in F♯m7♭5 🤔 Answer in the video 👀 #musictheory #musicquiz #jazzpiano #musictok</p>
+    <button class="tick" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Posted on TikTok</span></button>
     <button class="btn copy" data-t="c6">Copy TikTok caption</button>
   </div>
 </section>
-<section class="card" id="d-2026-12-14">
+<section class="card" id="d-2026-12-14" data-id="2026-12-14">
   <img class="thumb" src="2026-12-14-lost-at-the-ds-cover.jpg" alt="" loading="lazy">
   <div class="body">
     <p class="date">Mon 14 Dec</p>
     <h2>POV: lost at the D.S.</h2>
     <div class="btns"><a class="btn primary" href="2026-12-14-lost-at-the-ds.mp4" download>Download video</a><a class="btn" href="2026-12-14-lost-at-the-ds-cover.jpg" download>Download cover</a></div>
     <p class="cap" id="c7">POV: the band gets lost at the D.S. 😵‍💫 Here&#x27;s the road map 🗺️ #bandlife #musictheory #musiciansoftiktok #musictok</p>
+    <button class="tick" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Posted on TikTok</span></button>
     <button class="btn copy" data-t="c7">Copy TikTok caption</button>
   </div>
 </section>
-<section class="card" id="d-2026-12-15">
+<section class="card" id="d-2026-12-15" data-id="2026-12-15">
   <img class="thumb" src="2026-12-15-instrument-keys-1.jpg" alt="" loading="lazy">
   <div class="body">
     <p class="date">Tue 15 Dec</p>
     <h2>Which key does your instrument read? (photo post)</h2>
     <div class="btns"><a class="btn" href="2026-12-15-instrument-keys-1.jpg" download>Slide 1</a><a class="btn" href="2026-12-15-instrument-keys-2.jpg" download>Slide 2</a><a class="btn" href="2026-12-15-instrument-keys-3.jpg" download>Slide 3</a><a class="btn" href="2026-12-15-instrument-keys-4.jpg" download>Slide 4</a><a class="btn" href="2026-12-15-instrument-keys-5.jpg" download>Slide 5</a><a class="btn" href="2026-12-15-instrument-keys-6.jpg" download>Slide 6</a></div>
     <p class="cap" id="c8">Same note, four names: concert, B♭, E♭ and F 🎺 #musictheory #transposition #bandtok #musictok #leadsheet</p>
+    <button class="tick" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Posted on TikTok</span></button>
     <button class="btn copy" data-t="c8">Copy TikTok caption</button>
   </div>
 </section>
-<section class="card" id="d-2026-12-17">
+<section class="card" id="d-2026-12-17" data-id="2026-12-17">
   <img class="thumb" src="2026-12-17-chord-symbols-decoded-cover.jpg" alt="" loading="lazy">
   <div class="body">
     <p class="date">Thu 17 Dec</p>
     <h2>7 chord symbols</h2>
     <div class="btns"><a class="btn primary" href="2026-12-17-chord-symbols-decoded.mp4" download>Download video</a><a class="btn" href="2026-12-17-chord-symbols-decoded-cover.jpg" download>Download cover</a></div>
     <p class="cap" id="c9">7 chord symbols every musician should know 🎹 #musictheory #chords #jazzchords #pianotok #leadsheet</p>
+    <button class="tick" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Posted on TikTok</span></button>
     <button class="btn copy" data-t="c9">Copy TikTok caption</button>
   </div>
 </section>
-<section class="card" id="d-2026-12-19">
+<section class="card" id="d-2026-12-19" data-id="2026-12-19">
   <img class="thumb" src="2026-12-19-bass-clef-cover.jpg" alt="" loading="lazy">
   <div class="body">
     <p class="date">Sat 19 Dec</p>
     <h2>Your bass player reads bass clef</h2>
     <div class="btns"><a class="btn primary" href="2026-12-19-bass-clef.mp4" download>Download video</a><a class="btn" href="2026-12-19-bass-clef-cover.jpg" download>Download cover</a></div>
     <p class="cap" id="c10">Your bass player doesn&#x27;t read treble clef 🎸 One tap, bass clef chart #bassist #bassplayer #musictok #leadsheet</p>
+    <button class="tick" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Posted on TikTok</span></button>
     <button class="btn copy" data-t="c10">Copy TikTok caption</button>
   </div>
 </section>
-<section class="card" id="d-2026-12-21">
+<section class="card" id="d-2026-12-21" data-id="2026-12-21">
   <img class="thumb" src="2026-12-21-under-a-minute-cover.jpg" alt="" loading="lazy">
   <div class="body">
     <p class="date">Mon 21 Dec</p>
     <h2>A lead sheet in under a minute</h2>
     <div class="btns"><a class="btn primary" href="2026-12-21-under-a-minute.mp4" download>Download video</a><a class="btn" href="2026-12-21-under-a-minute-cover.jpg" download>Download cover</a></div>
     <p class="cap" id="c11">Full lead sheet in under a minute ⏱️ Chords, melody and lyrics 🎶 #songwriting #musiciansoftiktok #musictok #leadsheet</p>
+    <button class="tick" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Posted on TikTok</span></button>
     <button class="btn copy" data-t="c11">Copy TikTok caption</button>
   </div>
 </section>
-<section class="card" id="d-2026-12-26">
+<section class="card" id="d-2026-12-26" data-id="2026-12-26">
   <img class="thumb" src="2026-12-26-guess-the-chord-cover.jpg" alt="" loading="lazy">
   <div class="body">
     <p class="date">Sat 26 Dec</p>
     <h2>Name this chord</h2>
     <div class="btns"><a class="btn primary" href="2026-12-26-guess-the-chord.mp4" download>Download video</a><a class="btn" href="2026-12-26-guess-the-chord-cover.jpg" download>Download cover</a></div>
     <p class="cap" id="c12">Name this chord: E, G♯, B, D 🤔 Answer in the video #musictheory #musicquiz #guitartok #musictok</p>
+    <button class="tick" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Posted on TikTok</span></button>
     <button class="btn copy" data-t="c12">Copy TikTok caption</button>
   </div>
 </section>
-<section class="card" id="d-2026-12-29">
+<section class="card" id="d-2026-12-29" data-id="2026-12-29">
   <img class="thumb" src="2026-12-29-music-teachers-cover.jpg" alt="" loading="lazy">
   <div class="body">
     <p class="date">Tue 29 Dec</p>
     <h2>Music teachers</h2>
     <div class="btns"><a class="btn primary" href="2026-12-29-music-teachers.mp4" download>Download video</a><a class="btn" href="2026-12-29-music-teachers-cover.jpg" download>Download cover</a></div>
     <p class="cap" id="c13">One chart, a part for every instrument in the room 🎷🎺 #musicteacher #musiced #schoolband #bandtok #leadsheet</p>
+    <button class="tick" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Posted on TikTok</span></button>
     <button class="btn copy" data-t="c13">Copy TikTok caption</button>
   </div>
 </section>
-<section class="card" id="d-2027-01-02">
+<section class="card" id="d-2027-01-02" data-id="2027-01-02">
   <img class="thumb" src="2027-01-02-rhythm-in-seconds-cover.jpg" alt="" loading="lazy">
   <div class="body">
     <p class="date">Sat 2 Jan</p>
     <h2>Rhythm Creator</h2>
     <div class="btns"><a class="btn primary" href="2027-01-02-rhythm-in-seconds.mp4" download>Download video</a><a class="btn" href="2027-01-02-rhythm-in-seconds-cover.jpg" download>Download cover</a></div>
     <p class="cap" id="c14">Tap a rhythm, see it written out 🥁 #rhythm #drummer #bandtok #musictok #leadsheet</p>
+    <button class="tick" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Posted on TikTok</span></button>
     <button class="btn copy" data-t="c14">Copy TikTok caption</button>
   </div>
 </section>
-<section class="card" id="d-2027-01-05">
+<section class="card" id="d-2027-01-05" data-id="2027-01-05">
   <img class="thumb" src="2027-01-05-every-instrument-cover.jpg" alt="" loading="lazy">
   <div class="body">
     <p class="date">Tue 5 Jan</p>
     <h2>Your horn player reads G</h2>
     <div class="btns"><a class="btn primary" href="2027-01-05-every-instrument.mp4" download>Download video</a><a class="btn" href="2027-01-05-every-instrument-cover.jpg" download>Download cover</a></div>
     <p class="cap" id="c15">One chart, the right key for every player 🎺🎷 #bandtok #saxophone #transposition #musictok #leadsheet</p>
+    <button class="tick" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Posted on TikTok</span></button>
     <button class="btn copy" data-t="c15">Copy TikTok caption</button>
   </div>
 </section>
@@ -195,6 +223,30 @@ document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', asyn
   }
   b.textContent = 'Copied'; b.classList.add('done'); setTimeout(() => { b.textContent = 'Copy TikTok caption'; b.classList.remove('done'); }, 1500);
 }));
+
+const KEY = 'lsp-tiktok-posted-v1';
+const PRESET = ['2026-12-01'];
+function load() { try { const v = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(v)) return new Set(v); } catch (e) {} return new Set(PRESET); }
+function save(set) { try { localStorage.setItem(KEY, JSON.stringify([...set])); } catch (e) {} }
+const posted = load();
+const cards = [...document.querySelectorAll('.card')];
+function render() {
+  let n = 0, next = null;
+  cards.forEach(c => {
+    const on = posted.has(c.dataset.id);
+    c.classList.toggle('posted', on); c.classList.remove('next');
+    const t = c.querySelector('.tick'); t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    t.querySelector('.lbl').textContent = on ? 'Posted on TikTok' : 'Tick when posted on TikTok';
+    if (on) n++; else if (!next) next = c;
+  });
+  if (next) next.classList.add('next');
+  document.getElementById('ptext').textContent = n + ' of ' + cards.length + ' posted on TikTok';
+  document.getElementById('pfill').style.width = (100 * n / cards.length) + '%';
+}
+cards.forEach(c => c.querySelector('.tick').addEventListener('click', () => {
+  const id = c.dataset.id; posted.has(id) ? posted.delete(id) : posted.add(id); save(posted); render();
+}));
+render();
 </script>
 </body>
 </html>
